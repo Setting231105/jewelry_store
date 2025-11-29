@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Kho hàng - Jewelry Store</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💎</span>
+                    <div class="logo-text">
+                        <h2>Jewelry Store</h2>
+                        <p>Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                <li><a href="products.html" class="nav-link"><span class="nav-icon">💍</span><span class="nav-text">Sản phẩm</span></a></li>
+                <li><a href="customers.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Khách hàng</span></a></li>
+                <li><a href="orders.html" class="nav-link"><span class="nav-icon">🛒</span><span class="nav-text">Đơn hàng</span></a></li>
+                <li><a href="inventory.html" class="nav-link active"><span class="nav-icon">📦</span><span class="nav-text">Kho hàng</span></a></li>
+                <li><a href="reports.html" class="nav-link"><span class="nav-icon">📈</span><span class="nav-text">Báo cáo</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrator</div>
+                        <div class="user-role">Quản trị viên</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Đăng xuất"><span class="logout-icon">🚪</span></button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Quản lý Kho hàng</h1>
+                        <p>Theo dõi tồn kho và nhập xuất hàng</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <label for="searchInventory"></label><input type="text" id="searchInventory" placeholder="Tìm kiếm trong kho...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <button class="btn btn-primary" id="importStockBtn">
+                            <span class="btn-icon">📥</span>
+                            Nhập kho
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Inventory Alerts -->
+            <section class="alerts-section">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>Cảnh báo tồn kho</h2>
+                        <span class="alert-count" id="alertCount">0 cảnh báo</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="alerts-grid" id="inventoryAlerts">
+                            <!-- Alerts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Summary -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">📦</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Tổng sản phẩm</h3>
+                            <div class="stat-value" id="totalInventoryItems">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">✅</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Sản phẩm có sẵn</h3>
+                            <div class="stat-value" id="availableItems">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">⚠️</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Sắp hết hàng</h3>
+                            <div class="stat-value" id="lowStockItems">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">❌</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Hết hàng</h3>
+                            <div class="stat-value" id="outOfStockItems">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Table -->
+            <section class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Chi tiết tồn kho</h2>
+                        <span class="item-count" id="inventoryCount">0 sản phẩm</span>
+                    </div>
+                    <div class="section-filters">
+                        <label for="inventoryStatusFilter"></label><select id="inventoryStatusFilter" class="filter-select">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="available">Còn hàng</option>
+                            <option value="low_stock">Sắp hết hàng</option>
+                            <option value="out_of_stock">Hết hàng</option>
+                        </select>
+                        <label for="inventoryCategoryFilter"></label><select id="inventoryCategoryFilter" class="filter-select">
+                            <option value="">Tất cả danh mục</option>
+                            <option value="nhẫn">Nhẫn</option>
+                            <option value="day_chuyen">Dây chuyền</option>
+                            <option value="bong_tai">Bông tai</option>
+                            <option value="vong_tay">Vòng tay</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th width="100">Mã SP</th>
+                                <th>Sản phẩm</th>
+                                <th width="120">Danh mục</th>
+                                <th width="100">Tồn kho</th>
+                                <th width="100">Tối thiểu</th>
+                                <th width="120">Trạng thái</th>
+                                <th width="150">Giá trị tồn kho</th>
+                                <th width="150" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Inventory items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="emptyInventory">
+                    <div class="empty-icon">📦</div>
+                    <h3>Kho hàng trống</h3>
+                    <p>Bắt đầu bằng cách thêm sản phẩm vào kho</p>
+                    <button class="btn btn-primary" id="addFirstInventory">Thêm sản phẩm đầu tiên</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Import Stock Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nhập kho sản phẩm</h3>
+                <button class="close" id="closeImportModal">&times;</button>
+            </div>
+            <form class="modal-form" id="importForm">
+                <div class="form-group">
+                    <label for="importProduct">Chọn sản phẩm *</label>
+                    <select id="importProduct" name="productId" required>
+                        <option value="">Chọn sản phẩm</option>
+                        <!-- Products will be loaded here -->
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="importQuantity">Số lượng nhập *</label>
+                        <input type="number" id="importQuantity" name="quantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="importCost">Giá nhập (VNĐ) *</label>
+                        <input type="number" id="importCost" name="cost" min="0" step="1000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="importNote">Ghi chú</label>
+                    <textarea id="importNote" name="note" rows="2" placeholder="Ghi chú về lần nhập kho..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelImportBtn">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Xác nhận nhập kho</span>
+                        <span class="loading hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock Adjustment Modal -->
+    <div class="modal" id="adjustStockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Điều chỉnh tồn kho</h3>
+                <button class="close" id="closeAdjustModal">&times;</button>
+            </div>
+            <form class="modal-form" id="adjustStockForm">
+                <div class="form-group">
+                    <label>Sản phẩm</label>
+                    <div class="product-info" id="adjustProductInfo">
+                        <!-- Product info will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adjustType">Loại điều chỉnh *</label>
+                    <select id="adjustType" name="adjustType" required>
+                        <option value="add">Thêm vào kho</option>
+                        <option value="remove">Bớt khỏi kho</option>
+                        <option value="set">Đặt số lượng mới</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="adjustQuantity">Số lượng *</label>
+                    <input type="number" id="adjustQuantity" name="quantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adjustReason">Lý do điều chỉnh *</label>
+                    <select id="adjustReason" name="reason" required>
+                        <option value="">Chọn lý do</option>
+                        <option value="stock_take">Kiểm kê</option>
+                        <option value="damaged">Hư hỏng</option>
+                        <option value="return">Trả hàng</option>
+                        <option value="other">Khác</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="adjustNote">Ghi chú</label>
+                    <textarea id="adjustNote" name="note" rows="2" placeholder="Ghi chú chi tiết..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAdjustBtn">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Xác nhận điều chỉnh</span>
+                        <span class="loading hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../static/js/database.js"></script>
+    <script src="../static/js/app.js"></script>
+    <script src="../static/js/inventory.js"></script>
+</body>
+</html>

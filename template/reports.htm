@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo & Thống kê - Jewelry Store</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💎</span>
+                    <div class="logo-text">
+                        <h2>Jewelry Store</h2>
+                        <p>Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                <li><a href="products.html" class="nav-link"><span class="nav-icon">💍</span><span class="nav-text">Sản phẩm</span></a></li>
+                <li><a href="customers.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Khách hàng</span></a></li>
+                <li><a href="orders.html" class="nav-link"><span class="nav-icon">🛒</span><span class="nav-text">Đơn hàng</span></a></li>
+                <li><a href="inventory.html" class="nav-link"><span class="nav-icon">📦</span><span class="nav-text">Kho hàng</span></a></li>
+                <li><a href="reports.html" class="nav-link active"><span class="nav-icon">📈</span><span class="nav-text">Báo cáo</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrator</div>
+                        <div class="user-role">Quản trị viên</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Đăng xuất"><span class="logout-icon">🚪</span></button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Báo cáo & Thống kê</h1>
+                        <p>Phân tích hiệu suất kinh doanh</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="date-range">
+                            <label for="reportPeriod"></label><select id="reportPeriod" class="filter-select">
+                                <option value="7days">7 ngày qua</option>
+                                <option value="30days" selected>30 ngày qua</option>
+                                <option value="90days">90 ngày qua</option>
+                                <option value="this_month">Tháng này</option>
+                                <option value="last_month">Tháng trước</option>
+                                <option value="this_quarter">Quý này</option>
+                                <option value="custom">Tùy chọn</option>
+                            </select>
+                            <div class="custom-dates hidden" id="customDates">
+                                <label for="startDate"></label><input type="date" id="startDate" class="filter-input">
+                                <span>đến</span>
+                                <label for="endDate"></label><input type="date" id="endDate" class="filter-input">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="exportReportBtn">
+                            <span class="btn-icon">📥</span>
+                            Xuất báo cáo
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Key Metrics -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">💰</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Tổng doanh thu</h3>
+                            <div class="stat-value" id="totalRevenue">0đ</div>
+                            <div class="stat-trend" id="revenueTrend">
+                                <span class="trend-icon">→</span>
+                                <span class="trend-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">🛒</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Tổng đơn hàng</h3>
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-trend" id="ordersTrend">
+                                <span class="trend-icon">→</span>
+                                <span class="trend-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">📦</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Sản phẩm bán ra</h3>
+                            <div class="stat-value" id="totalProductsSold">0</div>
+                            <div class="stat-trend" id="productsTrend">
+                                <span class="trend-icon">→</span>
+                                <span class="trend-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">👥</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Khách hàng mới</h3>
+                            <div class="stat-value" id="newCustomers">0</div>
+                            <div class="stat-trend" id="customersTrend">
+                                <span class="trend-icon">→</span>
+                                <span class="trend-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="content-sections">
+                <div class="section-row">
+                    <!-- Revenue Chart -->
+                    <div class="section-column large">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Doanh thu theo thời gian</h2>
+                                <label for="revenueChartType"></label><select class="chart-filter" id="revenueChartType">
+                                    <option value="daily">Theo ngày</option>
+                                    <option value="weekly">Theo tuần</option>
+                                    <option value="monthly">Theo tháng</option>
+                                </select>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sales by Category -->
+                    <div class="section-column small">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Doanh thu theo danh mục</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="categoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-row">
+                    <!-- Top Products -->
+                    <div class="section-column medium">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Sản phẩm bán chạy</h2>
+                                <span class="view-all-link" id="viewAllProducts">Xem tất cả</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="top-products-list" id="topProductsList">
+                                    <!-- Top products will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Analytics -->
+                    <div class="section-column medium">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Phân tích khách hàng</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="customer-metrics">
+                                    <div class="metric-item">
+                                        <div class="metric-value" id="avgOrderValue">0đ</div>
+                                        <div class="metric-label">Đơn hàng trung bình</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value" id="repeatCustomerRate">0%</div>
+                                        <div class="metric-label">Tỷ lệ quay lại</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value" id="topCustomerSpent">0đ</div>
+                                        <div class="metric-label">Khách hàng top 1</div>
+                                    </div>
+                                </div>
+                                <div class="chart-container small">
+                                    <canvas id="customerChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Reports -->
+                <div class="section-row">
+                    <div class="section-column full">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Báo cáo chi tiết đơn hàng</h2>
+                                <div class="report-actions">
+                                    <button class="btn btn-secondary" id="printReportBtn">
+                                        <span class="btn-icon">🖨️</span>
+                                        In báo cáo
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-container">
+                                    <table class="table" id="detailedReportTable">
+                                        <thead>
+                                            <tr>
+                                                <th width="120">Mã đơn</th>
+                                                <th>Khách hàng</th>
+                                                <th width="120">Ngày đặt</th>
+                                                <th width="120">Số lượng</th>
+                                                <th width="150">Tổng tiền</th>
+                                                <th width="120">Trạng thái</th>
+                                                <th width="120">Thanh toán</th>
+                                                <th width="100" class="text-center">Chi tiết</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="detailedReportBody">
+                                            <!-- Report data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Pagination -->
+                                <div class="pagination" id="reportPagination">
+                                    <button class="pagination-btn" id="prevPage" disabled>‹</button>
+                                    <span class="pagination-info" id="pageInfo">Trang 1 của 1</span>
+                                    <button class="pagination-btn" id="nextPage" disabled>›</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Reports -->
+                <div class="section-row">
+                    <div class="section-column full">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Báo cáo tồn kho</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="inventory-stats">
+                                    <div class="inventory-metric">
+                                        <div class="metric-value" id="totalInventoryValue">0đ</div>
+                                        <div class="metric-label">Tổng giá trị tồn kho</div>
+                                    </div>
+                                    <div class="inventory-metric">
+                                        <div class="metric-value" id="lowStockItems">0</div>
+                                        <div class="metric-label">Sản phẩm sắp hết</div>
+                                    </div>
+                                    <div class="inventory-metric">
+                                        <div class="metric-value" id="outOfStockItems">0</div>
+                                        <div class="metric-label">Sản phẩm hết hàng</div>
+                                    </div>
+                                </div>
+
+                                <div class="table-container">
+                                    <table class="table" id="inventoryReportTable">
+                                        <thead>
+                                            <tr>
+                                                <th width="100">Mã SP</th>
+                                                <th>Sản phẩm</th>
+                                                <th width="120">Danh mục</th>
+                                                <th width="100">Tồn kho</th>
+                                                <th width="100">Tối thiểu</th>
+                                                <th width="120">Trạng thái</th>
+                                                <th width="150">Giá trị tồn kho</th>
+                                                <th width="120" class="text-center">Cảnh báo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="inventoryReportBody">
+                                            <!-- Inventory report data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Xuất báo cáo</h3>
+                <button class="close" id="closeExportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-option">
+                        <input type="radio" id="exportPDF" name="exportFormat" value="pdf" checked>
+                        <label for="exportPDF">
+                            <span class="export-icon">📄</span>
+                            <span class="export-text">PDF Document</span>
+                            <span class="export-desc">Định dạng phổ biến, dễ in ấn</span>
+                        </label>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" id="exportExcel" name="exportFormat" value="excel">
+                        <label for="exportExcel">
+                            <span class="export-icon">📊</span>
+                            <span class="export-text">Excel Spreadsheet</span>
+                            <span class="export-desc">Dễ dàng phân tích dữ liệu</span>
+                        </label>
+                    </div>
+                    <div class="export-option">
+                        <input type="radio" id="exportCSV" name="exportFormat" value="csv">
+                        <label for="exportCSV">
+                            <span class="export-icon">📝</span>
+                            <span class="export-text">CSV File</span>
+                            <span class="export-desc">Tương thích với nhiều phần mềm</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="export-settings">
+                    <h4>Cài đặt xuất file</h4>
+                    <div class="form-group">
+                        <label for="exportFileName">Tên file</label>
+                        <input type="text" id="exportFileName" value="BaoCao_JewelryStore" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="includeCharts">Bao gồm biểu đồ</label>
+                        <input type="checkbox" id="includeCharts" checked>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelExport">Hủy bỏ</button>
+                <button class="btn btn-primary" id="confirmExport">
+                    <span class="btn-text">Xuất báo cáo</span>
+                    <span class="loading hidden"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="reportLoading">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Đang tạo báo cáo...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../static/js/app.js"></script>
+    <script src="../static/js/reports.js"></script>
+</body>
+</html>

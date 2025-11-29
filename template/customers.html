@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Khách hàng - Jewelry Store</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💎</span>
+                    <div class="logo-text">
+                        <h2>Jewelry Store</h2>
+                        <p>Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                <li><a href="products.html" class="nav-link"><span class="nav-icon">💍</span><span class="nav-text">Sản phẩm</span></a></li>
+                <li><a href="customers.html" class="nav-link active"><span class="nav-icon">👥</span><span class="nav-text">Khách hàng</span></a></li>
+                <li><a href="orders.html" class="nav-link"><span class="nav-icon">🛒</span><span class="nav-text">Đơn hàng</span></a></li>
+                <li><a href="inventory.html" class="nav-link"><span class="nav-icon">📦</span><span class="nav-text">Kho hàng</span></a></li>
+                <li><a href="reports.html" class="nav-link"><span class="nav-icon">📈</span><span class="nav-text">Báo cáo</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrator</div>
+                        <div class="user-role">Quản trị viên</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Đăng xuất"><span class="logout-icon">🚪</span></button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Quản lý Khách hàng</h1>
+                        <p>Danh sách và thông tin khách hàng</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <label for="searchCustomers"></label><input type="text" id="searchCustomers" placeholder="Tìm kiếm khách hàng...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <button class="btn btn-primary" id="addCustomerBtn">
+                            <span class="btn-icon">+</span>
+                            Thêm khách hàng
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Customers Section -->
+            <section class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Danh sách khách hàng</h2>
+                        <span class="item-count" id="customerCount">0 khách hàng</span>
+                    </div>
+                    <div class="customer-stats">
+                        <div class="stat-badge">
+                            <span class="stat-label">Tổng:</span>
+                            <strong id="totalCustomers">0</strong>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-label">VIP:</span>
+                            <strong id="vipCustomers">0</strong>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-label">Thường:</span>
+                            <strong id="regularCustomers">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="section-pagination">
+                    <div class="pagination-info" id="pageInfo">Trang 1 / 1</div>
+                    <div class="pagination-controls">
+                        <button class="btn-pagination" id="firstPage" title="Trang đầu" disabled>«</button>
+                        <button class="btn-pagination" id="prevPage" title="Trang trước" disabled>‹</button>
+                        <button class="btn-pagination" id="nextPage" title="Trang sau" disabled>›</button>
+                        <button class="btn-pagination" id="lastPage" title="Trang cuối" disabled>»</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="customersTable">
+                        <thead>
+                            <tr>
+                                <th width="100">Mã KH</th>
+                                <th>Khách hàng</th>
+                                <th width="150">Điện thoại</th>
+                                <th width="200">Email</th>
+                                <th width="120">Tổng đơn</th>
+                                <th width="150">Tổng chi tiêu</th>
+                                <th width="100">Hạng</th>
+                                <th width="150" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <!-- Customers will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="emptyCustomers">
+                    <div class="empty-icon">👥</div>
+                    <h3>Chưa có khách hàng nào</h3>
+                    <p>Bắt đầu bằng cách thêm khách hàng đầu tiên</p>
+                    <button class="btn btn-primary" id="addFirstCustomer">
+                        <span class="btn-icon">+</span>
+                        Thêm khách hàng đầu tiên
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Customer Modal -->
+    <div class="modal" id="customerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="customerModalTitle">Thêm khách hàng mới</h3>
+                <button class="close" id="closeCustomerModal">&times;</button>
+            </div>
+            <form class="modal-form" id="customerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Họ tên *</label>
+                        <input type="text" id="customerName" name="name" required
+                               placeholder="Nhập họ tên khách hàng">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Điện thoại *</label>
+                        <input type="tel" id="customerPhone" name="phone" required
+                               placeholder="Nhập số điện thoại">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerEmail">Email</label>
+                        <input type="email" id="customerEmail" name="email"
+                               placeholder="Nhập địa chỉ email">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerBirthday">Ngày sinh</label>
+                        <input type="date" id="customerBirthday" name="birthday">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Địa chỉ</label>
+                    <textarea id="customerAddress" name="address" rows="2"
+                              placeholder="Địa chỉ nhận hàng..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerNote">Ghi chú</label>
+                    <textarea id="customerNote" name="note" rows="2"
+                              placeholder="Ghi chú về khách hàng..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelCustomerBtn">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text" id="submitCustomerBtnText">Thêm khách hàng</span>
+                        <span class="loading hidden">⏳</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Xác nhận xóa</h3>
+                <button class="close" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa khách hàng <strong id="deleteProductName"></strong>?</p>
+                <p class="text-warning">Hành động này không thể hoàn tác. Tất cả dữ liệu liên quan sẽ bị xóa.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelDelete">Hủy bỏ</button>
+                <button class="btn btn-error" id="confirmDelete">Xóa khách hàng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div class="modal large-modal" id="customerDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Thông tin chi tiết khách hàng</h3>
+                <button class="close" id="closeDetailModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="customer-detail">
+                    <div class="detail-section">
+                        <h4>Thông tin cá nhân</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Mã KH:</label>
+                                <span id="detailCustomerId" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Họ tên:</label>
+                                <span id="detailCustomerName" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Điện thoại:</label>
+                                <span id="detailCustomerPhone" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <span id="detailCustomerEmail" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Ngày sinh:</label>
+                                <span id="detailCustomerBirthday" class="info-value">-</span>
+                            </div>
+                            <div class="info-item full-width">
+                                <label>Địa chỉ:</label>
+                                <span id="detailCustomerAddress" class="info-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Thống kê mua hàng</h4>
+                        <div class="stats-grid small">
+                            <div class="stat-card">
+                                <div class="stat-value" id="detailTotalOrders">0</div>
+                                <div class="stat-label">Tổng đơn hàng</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="detailTotalSpent">0đ</div>
+                                <div class="stat-label">Tổng chi tiêu</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="detailAvgOrder">0đ</div>
+                                <div class="stat-label">Đơn hàng trung bình</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Lịch sử đơn hàng gần đây</h4>
+                        <div class="table-container small">
+                            <table class="table" id="customerOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th width="120">Mã đơn</th>
+                                        <th width="120">Ngày đặt</th>
+                                        <th>Sản phẩm</th>
+                                        <th width="140">Tổng tiền</th>
+                                        <th width="120">Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customerOrdersBody">
+                                    <!-- Orders will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="closeDetailBtn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/utils.js"></script>
+    <script src="../static/js/app.js"></script>
+    <script src="../static/js/customers.js"></script>
+</body>
+</html>

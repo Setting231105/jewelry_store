@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đơn hàng - Jewelry Store</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💎</span>
+                    <div class="logo-text">
+                        <h2>Jewelry Store</h2>
+                        <p>Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                <li><a href="products.html" class="nav-link"><span class="nav-icon">💍</span><span class="nav-text">Sản phẩm</span></a></li>
+                <li><a href="customers.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Khách hàng</span></a></li>
+                <li><a href="orders.html" class="nav-link active"><span class="nav-icon">🛒</span><span class="nav-text">Đơn hàng</span></a></li>
+                <li><a href="inventory.html" class="nav-link"><span class="nav-icon">📦</span><span class="nav-text">Kho hàng</span></a></li>
+                <li><a href="reports.html" class="nav-link"><span class="nav-icon">📈</span><span class="nav-text">Báo cáo</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrator</div>
+                        <div class="user-role">Quản trị viên</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Đăng xuất"><span class="logout-icon">🚪</span></button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Quản lý Đơn hàng</h1>
+                        <p>Theo dõi và xử lý đơn hàng</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <label for="searchOrders"></label><input type="text" id="searchOrders" placeholder="Tìm kiếm đơn hàng...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <button class="btn btn-primary" id="createOrderBtn">
+                            <span class="btn-icon">+</span>
+                            Tạo đơn hàng
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Orders Summary -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">📋</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Tổng đơn hàng</h3>
+                            <div class="stat-value" id="totalOrders">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">⏳</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Chờ xử lý</h3>
+                            <div class="stat-value" id="pendingOrders">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">✅</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Đã hoàn thành</h3>
+                            <div class="stat-value" id="completedOrders">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">❌</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Đã hủy</h3>
+                            <div class="stat-value" id="cancelledOrders">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section class="content-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Danh sách đơn hàng</h2>
+                        <span class="item-count" id="orderCount">0 đơn hàng</span>
+                    </div>
+                    <div class="section-filters">
+                        <label for="orderStatusFilter"></label><select id="orderStatusFilter" class="filter-select">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="pending">Chờ xử lý</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="shipping">Đang giao hàng</option>
+                            <option value="completed">Hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                        <label for="orderDateFilter"></label><input type="date" id="orderDateFilter" class="filter-input">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th width="120">Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th width="120">Số lượng</th>
+                                <th width="150">Tổng tiền</th>
+                                <th width="120">Ngày đặt</th>
+                                <th width="120">Trạng thái</th>
+                                <th width="120">Thanh toán</th>
+                                <th width="180" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="emptyOrders">
+                    <div class="empty-icon">🛒</div>
+                    <h3>Chưa có đơn hàng nào</h3>
+                    <p>Bắt đầu bằng cách tạo đơn hàng đầu tiên</p>
+                    <button class="btn btn-primary" id="createFirstOrder">Tạo đơn hàng đầu tiên</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal large-modal" id="orderDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chi tiết đơn hàng <span id="orderIdTitle"></span></h3>
+                <button class="close" id="closeOrderModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-details">
+                    <div class="detail-row">
+                        <div class="detail-section">
+                            <h4>Thông tin đơn hàng</h4>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>Mã đơn hàng:</label>
+                                    <span id="detailOrderId"></span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Ngày đặt:</label>
+                                    <span id="detailOrderDate"></span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Trạng thái:</label>
+                                    <span class="status-badge" id="detailOrderStatus"></span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Phương thức thanh toán:</label>
+                                    <span id="detailPaymentMethod"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Thông tin khách hàng</h4>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>Họ tên:</label>
+                                    <span id="detailCustomerName"></span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Điện thoại:</label>
+                                    <span id="detailCustomerPhone"></span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Email:</label>
+                                    <span id="detailCustomerEmail"></span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Địa chỉ:</label>
+                                    <span id="detailCustomerAddress"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Danh sách sản phẩm</h4>
+                        <div class="table-container">
+                            <table class="table items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th width="120">Đơn giá</th>
+                                        <th width="100">Số lượng</th>
+                                        <th width="150">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderItemsBody">
+                                    <!-- Order items will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="order-total">
+                            <strong>Tổng cộng: <span id="orderTotalAmount"></span></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="closeOrderDetailBtn">Đóng</button>
+                <div class="action-buttons" id="orderActionButtons">
+                    <!-- Action buttons will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Order Modal -->
+    <div class="modal large-modal" id="createOrderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tạo đơn hàng mới</h3>
+                <button class="close" id="closeCreateOrderModal">&times;</button>
+            </div>
+            <form class="modal-form" id="createOrderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderCustomer">Khách hàng *</label>
+                        <select id="orderCustomer" name="customerId" required>
+                            <option value="">Chọn khách hàng</option>
+                            <!-- Customers will be loaded here -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPayment">Phương thức thanh toán *</label>
+                        <select id="orderPayment" name="paymentMethod" required>
+                            <option value="cash">Tiền mặt</option>
+                            <option value="banking">Chuyển khoản</option>
+                            <option value="card">Thẻ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Thêm sản phẩm</h4>
+                    <div class="product-selection">
+                        <label for="productSelection"></label><select id="productSelection">
+                            <option value="">Chọn sản phẩm</option>
+                            <!-- Products will be loaded here -->
+                        </select>
+                        <button type="button" class="btn btn-secondary" id="addProductToOrder">Thêm</button>
+                    </div>
+
+                    <div class="order-items-list">
+                        <table class="table" id="orderItemsTable">
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th width="120">Đơn giá</th>
+                                    <th width="100">Số lượng</th>
+                                    <th width="150">Thành tiền</th>
+                                    <th width="80">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderItemsList">
+                                <!-- Selected products will be shown here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Tổng tiền:</span>
+                        <span id="orderSubtotal">0đ</span>
+                    </div>
+                    <div class="summary-row total">
+                        <strong>Tổng cộng:</strong>
+                        <strong id="orderTotal">0đ

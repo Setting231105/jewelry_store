@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Jewelry Store</title>
+     <link rel="stylesheet" href="../static/css/style.css">
+     <link rel="stylesheet" href="../static/css/dashboard.css">
+     <link rel="stylesheet" href="../static/css/responsive.css">
+     <script src="../static/js/app.js"></script>
+     <script src="../static/js/dashboard.js"></script>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💎</span>
+                    <div class="logo-text">
+                        <h2>Jewelry Store</h2>
+                        <p>Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="dashboard.html" class="nav-link active">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="products.html" class="nav-link">
+                        <span class="nav-icon">💍</span>
+                        <span class="nav-text">Sản phẩm</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Khách hàng</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="orders.html" class="nav-link">
+                        <span class="nav-icon">🛒</span>
+                        <span class="nav-text">Đơn hàng</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="inventory.html" class="nav-link">
+                        <span class="nav-icon">📦</span>
+                        <span class="nav-text">Kho hàng</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="nav-link">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-text">Báo cáo</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrator</div>
+                        <div class="user-role">Quản trị viên</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Đăng xuất">
+                    <span class="logout-icon">🚪</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Tổng quan</h1>
+                        <p>Chào mừng trở lại hệ thống quản lý</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <label for="globalSearch"></label><input type="text" id="globalSearch" placeholder="Tìm kiếm...">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <div class="header-buttons">
+                            <button class="btn-notification" id="notificationBtn">
+                                <span class="notif-icon">🔔</span>
+                                <span class="notif-badge">3</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Statistics Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">💎</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Tổng sản phẩm</h3>
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-trend positive">
+                                <span class="trend-icon">↗</span>
+                                <span class="trend-text">+12%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">🛒</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Đơn hàng hôm nay</h3>
+                            <div class="stat-value" id="todayOrders">0</div>
+                            <div class="stat-trend positive">
+                                <span class="trend-icon">↗</span>
+                                <span class="trend-text">+5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">💰</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Doanh thu tháng</h3>
+                            <div class="stat-value" id="monthlyRevenue">0đ</div>
+                            <div class="stat-trend positive">
+                                <span class="trend-icon">↗</span>
+                                <span class="trend-text">+18%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">👥</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-title">Khách hàng mới</h3>
+                            <div class="stat-value" id="newCustomers">0</div>
+                            <div class="stat-trend positive">
+                                <span class="trend-icon">↗</span>
+                                <span class="trend-text">+8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts and Data Sections -->
+            <section class="content-sections">
+                <div class="section-row">
+                    <!-- Revenue Chart -->
+                    <div class="section-column large">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Doanh thu 7 ngày gần đây</h2>
+                                <label for="chartPeriod"></label><select class="chart-filter" id="chartPeriod">
+                                    <option value="7days">7 ngày</option>
+                                    <option value="30days">30 ngày</option>
+                                    <option value="90days">90 ngày</option>
+                                </select>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders -->
+                    <div class="section-column small">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Đơn hàng gần đây</h2>
+                                <a href="orders.html" class="view-all-link">Xem tất cả</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="recent-orders-list" id="recentOrdersList">
+                                    <!-- Orders will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alerts -->
+                <div class="section-row">
+                    <div class="section-column full">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Cảnh báo tồn kho</h2>
+                                <span class="alert-count" id="alertCount">0 cảnh báo</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="alerts-grid" id="alertsGrid">
+                                    <!-- Alerts will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-row">
+                    <div class="section-column full">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Thao tác nhanh</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-actions-grid">
+                                    <a href="products.html" class="quick-action-btn">
+                                        <span class="action-icon">➕</span>
+                                        <span class="action-text">Thêm sản phẩm</span>
+                                    </a>
+                                    <a href="orders.html" class="quick-action-btn">
+                                        <span class="action-icon">📝</span>
+                                        <span class="action-text">Tạo đơn hàng</span>
+                                    </a>
+                                    <a href="inventory.html" class="quick-action-btn">
+                                        <span class="action-icon">📥</span>
+                                        <span class="action-text">Nhập kho</span>
+                                    </a>
+                                    <a href="reports.html" class="quick-action-btn">
+                                        <span class="action-icon">📊</span>
+                                        <span class="action-text">Xem báo cáo</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../static/js/app.js"></script>
+    <script src="../static/js/dashboard.js"></script>
+     <script src="../static/js/utils.js"></script>
+</body>
+</html>
